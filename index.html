@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مدرسة روضة جدة النموذجية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* أساسيات التصميم العصري */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-gradient: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Almarai', 'Tajawal', sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            padding-top: 80px;
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* الهيدر العصري */
+        .modern-header {
+            background: var(--dark-gradient);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .school-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .school-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-md);
+            flex-shrink: 0;
+        }
+        
+        .school-text {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .school-text h1 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .school-text p {
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            opacity: 0.9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* قائمة التنقل العصرية */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50px;
+        }
+        
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            opacity: 1;
+        }
+        
+        .nav-link i {
+            font-size: 1rem;
+        }
+        
+        /* زر القائمة المتنقلة */
+        .mobile-toggle {
+            display: none;
+            background: var(--primary-gradient);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            flex-shrink: 0;
+            margin-right: 10px;
+            z-index: 1001;
+        }
+        
+        .mobile-toggle:hover {
+            transform: scale(1.05);
+        }
+        
+        /* عنوان الصفحة */
+        .page-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            padding: 0 10px;
+            position: relative;
+            width: 100%;
+        }
+        
+        .page-title h2 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+        
+        .page-title p {
+            color: var(--text-light);
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+        
+        /* فلترة الأيام */
+        .filter-section {
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        .filter-title {
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        .filter-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            min-height: 48px;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* بطاقات الأيام */
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
+            width: 100%;
+        }
+        
+        .day-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 0.6s forwards;
+            width: 100%;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .day-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .day-card-header {
+            padding: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .day-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.1), transparent);
+        }
+        
+        .day-icon {
+            font-size: 2.2rem;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.2);
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .day-title {
+            flex: 1;
+            z-index: 1;
+            min-width: 0;
+        }
+        
+        .day-title h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .day-date {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .day-card-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .day-type {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+        }
+        
+        .day-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+        
+        .day-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            width: 100%;
+        }
+        
+        .view-details-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Almarai', sans-serif;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 42px;
+            flex-shrink: 0;
+        }
+        
+        .view-details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .day-importance {
+            font-size: 0.85rem;
+            color: #667eea;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        
+        /* ألوان البطاقات حسب النوع */
+        .national {
+            background: linear-gradient(135deg, #D32F2F 0%, #F44336 100%);
+        }
+        
+        .educational {
+            background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%);
+        }
+        
+        .awareness {
+            background: linear-gradient(135deg, #388E3C 0%, #4CAF50 100%);
+        }
+        
+        .social {
+            background: linear-gradient(135deg, #7B1FA2 0%, #9C27B0 100%);
+        }
+        
+        .type-national {
+            background-color: #FFEBEE;
+            color: #D32F2F;
+        }
+        
+        .type-educational {
+            background-color: #E3F2FD;
+            color: #1976D2;
+        }
+        
+        .type-awareness {
+            background-color: #E8F5E9;
+            color: #388E3C;
+        }
+        
+        .type-social {
+            background-color: #F3E5F5;
+            color: #7B1FA2;
+        }
+        
+        /* تفاصيل اليوم - النافذة المنبثقة */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            padding: 15px;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            padding: 25px;
+            color: white;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.2), transparent);
+        }
+        
+        .modal-header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .modal-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 10px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+        
+        .modal-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .modal-date, .modal-type {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal:hover {
+            background: rgba(0, 0, 0, 0.4);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 25px;
+        }
+        
+        .modal-section {
+            margin-bottom: 25px;
+        }
+        
+        .modal-section-title {
+            font-size: 1.3rem;
+            color: #667eea;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .modal-section-content {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-light);
+        }
+        
+        /* الفوتر */
+        footer {
+            background: var(--dark-gradient);
+            color: white;
+            padding: 50px 0 25px;
+            margin-top: 60px;
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-school-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #a5b4fc;
+            line-height: 1.4;
+        }
+        
+        .footer-school-info p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .footer-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 18px;
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .info-icon {
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #a5b4fc;
+            flex-shrink: 0;
+        }
+        
+        .info-text p:first-child {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+        
+        .info-text p:last-child {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: var(--primary-gradient);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 100;
+            border: none;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* رسالة عدم وجود نتائج */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+        }
+        
+        .no-results i {
+            font-size: 3.5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .no-results h3 {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+        
+        .no-results p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        /* ========== تجاوبية متقدمة ========== */
+        
+        /* للأجهزة الكبيرة جداً (شاشات 4K وما فوق) */
+        @media (min-width: 1600px) {
+            .container {
+                max-width: 1500px;
+            }
+            
+            .days-grid {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                gap: 30px;
+            }
+        }
+        
+        /* للأجهزة المتوسطة (تابلت - أفقي) */
+        @media (max-width: 1024px) {
+            .days-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            .nav-link {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            
+            .school-text h1 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* للأجهزة الصغيرة (تابلت - عمودي) */
+        @media (max-width: 900px) {
+            .header-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            
+            .nav-menu {
+                display: none;
+                position: fixed;
+                top: 80px;
+                left: 20px;
+                right: 20px;
+                background: var(--dark-gradient);
+                padding: 20px;
+                border-radius: var(--radius-lg);
+                box-shadow: var(--shadow-xl);
+                z-index: 999;
+                flex-direction: column;
+                gap: 10px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                max-height: calc(100vh - 100px);
+                overflow-y: auto;
+            }
+            
+            .nav-menu.mobile-active {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .nav-menu.mobile-active .nav-link {
+                padding: 15px 20px;
+                border-radius: 10px;
+                justify-content: flex-start;
+                font-size: 1rem;
+                background: rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-menu.mobile-active .nav-link.active {
+                background: var(--primary-gradient);
+            }
+            
+            .page-title {
+                margin: 30px 0 25px;
+            }
+            
+            .filter-buttons {
+                gap: 8px;
+            }
+            
+            .filter-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+                min-height: 44px;
+            }
+        }
+        
+        /* للأجهزة المحمولة (هواتف كبيرة) */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .modern-header {
+                padding: 10px 0;
+            }
+            
+            .school-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+            
+            .school-text h1 {
+                font-size: 1.1rem;
+                margin-bottom: 2px;
+            }
+            
+            .school-text p {
+                font-size: 0.75rem;
+            }
+            
+            .mobile-toggle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .nav-menu {
+                top: 70px;
+                left: 15px;
+                right: 15px;
+                padding: 15px;
+            }
+            
+            .page-title {
+                margin: 25px 0 20px;
+            }
+            
+            .page-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .page-title p {
+                font-size: 0.95rem;
+            }
+            
+            .filter-section {
+                margin-bottom: 30px;
+            }
+            
+            .filter-title {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+            
+            .filter-buttons {
+                gap: 6px;
+            }
+            
+            .filter-btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+                min-height: 40px;
+            }
+            
+            .filter-btn i {
+                font-size: 0.9rem;
+            }
+            
+            .days-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+                margin-bottom: 60px;
+            }
+            
+            .day-card {
+                min-height: 300px;
+            }
+            
+            .day-card-header {
+                padding: 18px;
+            }
+            
+            .day-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+            }
+            
+            .day-title h3 {
+                font-size: 1.2rem;
+            }
+            
+            .day-card-content {
+                padding: 18px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .back-to-top {
+                width: 40px;
+                height: 40px;
+                bottom: 20px;
+                left: 20px;
+                font-size: 1.1rem;
+            }
+            
+            .modal {
+                max-height: 85vh;
+            }
+            
+            .modal-header {
+                padding: 20px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+            
+            .close-modal {
+                top: 15px;
+                left: 15px;
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* للأجهزة المحمولة الصغيرة (هواتف صغيرة) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            body {
+                padding-top: 65px;
+            }
+            
+            .modern-header {
+                padding: 8px 0;
+            }
+            
+            .school-name {
+                gap: 8px;
+            }
+            
+            .school-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .school-text h1 {
+                font-size: 0.95rem;
+            }
+            
+            .school-text p {
+                font-size: 0.7rem;
+            }
+            
+            .mobile-toggle {
+                width: 35px;
+                height: 35px;
+                font-size: 1.1rem;
+                margin-right: 5px;
+            }
+            
+            .nav-menu {
+                top: 65px;
+                left: 10px;
+                right: 10px;
+                padding: 12px;
+            }
+            
+            .page-title {
+                margin: 20px 0 15px;
+            }
+            
+            .page-title h2 {
+                font-size: 1.4rem;
+            }
+            
+            .page-title p {
+                font-size: 0.9rem;
+                margin-top: 10px;
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            
+            .filter-buttons::-webkit-scrollbar {
+                display: none;
+            }
+            
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+                white-space: nowrap;
+            }
+            
+            .filter-btn span {
+                display: none;
+            }
+            
+            .filter-btn i {
+                margin: 0;
+            }
+            
+            .days-grid {
+                gap: 15px;
+            }
+            
+            .day-card {
+                min-height: 280px;
+            }
+            
+            .day-card-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+                padding: 15px;
+            }
+            
+            .day-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+            }
+            
+            .day-title h3 {
+                font-size: 1.1rem;
+                white-space: normal;
+                overflow: visible;
+                text-overflow: clip;
+            }
+            
+            .day-card-content {
+                padding: 15px;
+            }
+            
+            .day-actions {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+            
+            .view-details-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .day-importance {
+                justify-content: center;
+            }
+            
+            .modal-overlay {
+                padding: 10px;
+            }
+            
+            .modal {
+                max-height: 80vh;
+            }
+            
+            .modal-header {
+                padding: 15px;
+            }
+            
+            .modal-title {
+                font-size: 1.3rem;
+            }
+            
+            .modal-meta {
+                gap: 10px;
+            }
+            
+            .modal-date, .modal-type {
+                padding: 5px 12px;
+                font-size: 0.8rem;
+            }
+            
+            .modal-body {
+                padding: 15px;
+            }
+            
+            .modal-section-title {
+                font-size: 1.1rem;
+            }
+            
+            .modal-section-content {
+                font-size: 0.95rem;
+            }
+            
+            .footer-school-info h3 {
+                font-size: 1.3rem;
+            }
+            
+            .footer-school-info p {
+                font-size: 0.9rem;
+            }
+            
+            .info-item {
+                gap: 10px;
+            }
+            
+            .info-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .back-to-top {
+                width: 35px;
+                height: 35px;
+                bottom: 15px;
+                left: 15px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* للأجهزة الصغيرة جداً (هواتف قديمة) */
+        @media (max-width: 360px) {
+            .school-text h1 {
+                font-size: 0.85rem;
+            }
+            
+            .page-title h2 {
+                font-size: 1.3rem;
+            }
+            
+            .filter-btn {
+                padding: 6px 12px;
+            }
+            
+            .day-card-header {
+                padding: 12px;
+            }
+            
+            .day-card-content {
+                padding: 12px;
+            }
+            
+            .view-details-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+        }
+        
+        /* للعرض الأفقي على الهواتف */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                padding-top: 60px;
+            }
+            
+            .modern-header {
+                padding: 6px 0;
+            }
+            
+            .nav-menu {
+                top: 60px;
+                max-height: 70vh;
+                overflow-y: auto;
+            }
+            
+            .page-title {
+                margin: 15px 0 10px;
+            }
+            
+            .days-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 12px;
+                margin-bottom: 40px;
+            }
+            
+            .day-card {
+                min-height: 250px;
+            }
+        }
+        
+        /* لشاشات اللمس - تحسينات اللمس */
+        @media (hover: none) and (pointer: coarse) {
+            .filter-btn:hover,
+            .view-details-btn:hover,
+            .nav-link:hover,
+            .back-to-top:hover,
+            .close-modal:hover {
+                transform: none;
+            }
+            
+            .filter-btn:active,
+            .view-details-btn:active,
+            .nav-link:active,
+            .back-to-top:active,
+            .close-modal:active {
+                transform: scale(0.95);
+            }
+            
+            .day-card:hover {
+                transform: none;
+            }
+            
+            .day-card:active {
+                transform: scale(0.98);
+            }
+        }
+        
+        /* تحسينات الوصول */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .day-card {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .scroll-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .scroll-animation.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* شريط التقدم */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--primary-gradient);
+            z-index: 1001;
+            transition: width 0.2s ease;
+        }
+        
+        /* تحسين أداء التمرير */
+        .will-change {
+            will-change: transform, opacity;
+        }
+        
+        /* منع التحديد على العناصر التفاعلية */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* تحسين مظهر أزرار الفلترة عند التمرير الأفقي */
+        .filter-buttons::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .filter-buttons::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        
+        .filter-buttons::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التقدم -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- الهيدر -->
+    <header class="modern-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="school-name">
+                    <div class="school-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="school-text">
+                        <h1>مدرسة روضة جدة النموذجية</h1>
+                        <p></p>
+                    </div>
+                </div>
+                
+                <button class="mobile-toggle" id="mobileToggle" aria-label="فتح القائمة">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-filter="all">
+                            <i class="fas fa-layer-group"></i> <span>جميع الأيام</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-filter="national">
+                            <i class="fas fa-flag"></i> <span>وطنية</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-filter="educational">
+                            <i class="fas fa-graduation-cap"></i> <span>تعليمية</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-filter="awareness">
+                            <i class="fas fa-lightbulb"></i> <span>توعوية</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-filter="social">
+                            <i class="fas fa-users"></i> <span>اجتماعية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- عنوان الصفحة -->
+        <section class="page-title scroll-animation">
+            <h2>أيامنا المهمة</h2>
+            <p>معلومات قصيرة وواضحة عن كل يوم وأهميته في حياتنا ومدرستنا</p>
+        </section>
+        
+        <!-- قسم الفلترة -->
+        <section class="filter-section scroll-animation">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-layer-group"></i> <span>جميع الأيام</span>
+                </button>
+                <button class="filter-btn" data-filter="national">
+                    <i class="fas fa-flag"></i> <span>أيام وطنية</span>
+                </button>
+                <button class="filter-btn" data-filter="educational">
+                    <i class="fas fa-graduation-cap"></i> <span>أيام تعليمية</span>
+                </button>
+                <button class="filter-btn" data-filter="awareness">
+                    <i class="fas fa-lightbulb"></i> <span>أيام توعوية</span>
+                </button>
+                <button class="filter-btn" data-filter="social">
+                    <i class="fas fa-users"></i> <span>أيام اجتماعية</span>
+                </button>
+            </div>
+        </section>
+        
+        <!-- شبكة الأيام -->
+        <div class="days-grid" id="daysContainer">
+            <!-- سيتم ملئها بواسطة JavaScript -->
+        </div>
+    </main>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-school-info">
+                    <h3><i class="fas fa-school"></i> مدرسة روضة جدة النموذجية</h3>
+                    <p></p>
+                </div>
+                
+                <div class="footer-info">
+                    <h4><i class="fas fa-info-circle"></i> معلومات المشروع</h4>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="info-text">
+                            <p>عمل الطالب</p>
+                            <p>بندر محمد الجميعي</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="info-text">
+                            <p>إشراف المعلم</p>
+                            <p>الأستاذ محمود عقاد الصياد</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="info-text">
+                            <p>قائد المدرسة</p>
+                            <p>عبد الله الحارثي</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-info">
+                    <h4><i class="fas fa-bullseye"></i> أهداف الموقع</h4>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="info-text">
+                            <p>تعريف الطلاب</p>
+                            <p>بجميع الأيام العالمية بطريقة منظمة</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="info-text">
+                            <p>مصدر تعليمي</p>
+                            <p>داخل المدرسة والصفوف الدراسية</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="info-text">
+                            <p>قيم إيجابية</p>
+                            <p>تعزيز القيم الوطنية والاجتماعية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                
+            </div>
+        </div>
+    </footer>
+    
+    <!-- زر العودة للأعلى -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة إلى الأعلى">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- نافذة تفاصيل اليوم -->
+    <div class="modal-overlay" id="dayModal">
+        <div class="modal">
+            <div class="modal-header" id="modalHeader">
+                <button class="close-modal" id="closeModal" aria-label="إغلاق النافذة">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-header-content">
+                    <h2 class="modal-title" id="modalTitle">اليوم الوطني السعودي</h2>
+                    <div class="modal-meta">
+                        <div class="modal-date" id="modalDate"><i class="fas fa-calendar"></i> 23 سبتمبر</div>
+                        <div class="modal-type" id="modalType">يوم وطني</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3 class="modal-section-title"><i class="fas fa-info-circle"></i> التعريف</h3>
+                    <div class="modal-section-content" id="modalDescription">
+                        اليوم الوطني للمملكة العربية السعودية الذي يوافق ذكرى توحيد المملكة وتأسيسها على يد الملك عبد العزيز آل سعود.
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <h3 class="modal-section-title"><i class="fas fa-star"></i> الأهمية</h3>
+                    <div class="modal-section-content" id="modalImportance">
+                        يعزز هذا اليوم الشعور بالانتماء والوطنية والافتخار بتاريخ المملكة وإنجازاتها، كما يعزز الوحدة الوطنية بين جميع أبناء الشعب السعودي.
+                    </div>
+                </div>
+                
+                <div class="modal-section">
+                    <h3 class="modal-section-title"><i class="fas fa-lightbulb"></i> أنشطة مقترحة</h3>
+                    <div class="modal-section-content" id="modalActivities">
+                        يمكن للطلاب المشاركة في أنشطة مثل الرسم عن الوطن، كتابة مقالات، إعداد عروض تقديمية، وتنظيم فعاليات مدرسية للاحتفال بهذا اليوم.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأيام المدرسية
+        const schoolDays = [
+            {
+                id: 1,
+                name: "اليوم الوطني السعودي",
+                date: "23 سبتمبر",
+                type: "national",
+                description: "اليوم الوطني للمملكة العربية السعودية الذي يوافق ذكرى توحيد المملكة وتأسيسها على يد الملك عبد العزيز آل سعود. يصادف هذا اليوم ذكرى إصدار المرسوم الملكي عام 1932م الذي أعلن عن توحيد البلاد تحت اسم المملكة العربية السعودية.",
+                importance: "يعزز هذا اليوم الشعور بالانتماء والوطنية والافتخار بتاريخ المملكة وإنجازاتها، كما يعزز الوحدة الوطنية بين جميع أبناء الشعب السعودي. وهو فرصة للاحتفاء برموز الوطن وقادته.",
+                activities: "يمكن للطلاب المشاركة في أنشطة مثل الرسم عن الوطن، كتابة مقالات، إعداد عروض تقديمية، وتنظيم فعاليات مدرسية للاحتفال بهذا اليوم. كما يمكن تنظيم مسابقات ثقافية عن تاريخ المملكة."
+            },
+            {
+                id: 2,
+                name: "يوم التأسيس",
+                date: "22 فبراير",
+                type: "national",
+                description: "يوم تأسيس الدولة السعودية الأولى على يد الإمام محمد بن سعود عام 1727م، حيث يمثل بداية تأسيس الدولة السعودية واستعادة مدينة الرياض التي أصبحت عاصمة للدولة.",
+                importance: "يرسخ هذا اليوم قيمة الاستمرار للدولة السعودية والاعتزاز بجذورها الراسخة. فهو يمثل البداية التاريخية للمملكة ويعزز الوعي بتاريخها العريق وتراثها الأصيل.",
+                activities: "تنظيم رحلات افتراضية لمعالم تاريخية، ورش عمل عن التراث السعودي، عروض عن ملوك السعودية، ومسابقات ثقافية عن تاريخ الدولة السعودية."
+            },
+            {
+                id: 3,
+                name: "يوم العلم",
+                date: "11 مارس",
+                type: "national",
+                description: "يوم يعبر عن مكانة العلم السعودي وقيمته الوطنية والرمزية. تم اختيار هذا التاريخ لأنه يصادف اليوم الذي أقر فيه الملك عبد العزيز العلم بشكله الحالي.",
+                importance: "يعزز الاحترام والتقدير للعلم السعودي كرمز للوطن ووحدته. كما يعزز فهم رمزية العلم ودلالاته، ويعمق الشعور بالفخر والانتماء للوطن.",
+                activities: "ورش عمل لصنع العلم السعودي، تعليم آداب التعامل مع العلم، مسابقات رسم العلم، ومناقشة رمزية ألوان العلم وشعاره."
+            },
+            {
+                id: 4,
+                name: "يوم المعلم",
+                date: "5 أكتوبر",
+                type: "educational",
+                description: "يوم عالمي للاحتفاء بالمعلمين ودورهم الأساسي في بناء الأجيال وتنمية المجتمع. أقرته منظمة اليونسكو عام 1994 تقديراً لدور المعلمين في العملية التعليمية.",
+                importance: "يعبر عن التقدير والامتنان لدور المعلمين في العملية التعليمية وتأثيرهم الإيجابي على الطلاب. كما يشجع على احترام مهنة التعليم والاعتراف بفضل المعلمين.",
+                activities: "إعداد بطاقات شكر للمعلمين، تنظيم حفل تكريم، عروض عن أهمية مهنة التعليم، وكتابة مقالات عن معلمين مؤثرين في حياة الطلاب."
+            },
+            {
+                id: 5,
+                name: "يوم اللغة العربية",
+                date: "18 ديسمبر",
+                type: "educational",
+                description: "يوم عالمي للاحتفاء باللغة العربية وإبراز مكانتها كلغة عالمية ووعاء للثقافة والحضارة. أقرته اليونسكو عام 2012 للاحتفاء باللغة العربية كلغة رسمية في المنظمة.",
+                importance: "يعزز الاهتمام باللغة العربية والحفاظ عليها كلغة قرآن وتراث وهوية. كما يشجع على استخدام اللغة العربية الفصحى والاعتزاز بها كلغة أمة وثقافة.",
+                activities: "مسابقات إملاء وعروض شعرية، ورش كتابة إبداعية، مناقشات عن تاريخ اللغة العربية، وعرض أعمال أدبية عربية مشهورة."
+            },
+            {
+                id: 6,
+                name: "يوم القراءة",
+                date: "8 سبتمبر",
+                type: "educational",
+                description: "يوم عالمي لتشجيع القراءة والكتاب وإبراز أهميتهما في تنمية المعرفة والثقافة. يهدف إلى تشجيع القراءة كعادة يومية مفيدة وممتعة.",
+                importance: "يحفز الطلاب على القراءة وينمي مهاراتهم اللغوية ومعارفهم العامة. كما يعزز حب المعرفة والاستكشاف من خلال الكتب، ويطور القدرات التحليلية والتفكير النقدي.",
+                activities: "تحدي القراءة، تبادل الكتب بين الطلاب، دعوة كتّاب ومؤلفين، ورش عمل عن تقنيات القراءة الفعالة، وإنشاء زوايا قراءة في الفصول."
+            },
+            {
+                id: 7,
+                name: "يوم الطالب",
+                date: "17 نوفمبر",
+                type: "educational",
+                description: "يوم خاص بالطلاب يحتفل بدورهم وأهميتهم في المجتمع التعليمي والمستقبل الواعد. يعترف بهذا اليوم حقوق الطلاب ويدعم مشاركتهم الفعالة في المجتمع المدرسي.",
+                importance: "يعزز ثقة الطالب بنفسه ويشجعه على الاجتهاد والتميز في مسيرته التعليمية. كما يعزز شعور الطالب بأهميته وقدرته على الإسهام في المجتمع.",
+                activities: "انتخاب مجلس طلابي، ورش عمل عن مهارات القيادة، منح جوائز للطلاب المتميزين، وتنظيم أنشطة ترفيهية ورياضية."
+            },
+            {
+                id: 8,
+                name: "يوم الإذاعة المدرسية",
+                date: "13 فبراير",
+                type: "educational",
+                description: "يوم يعرف بأهمية الإذاعة المدرسية ودورها في تنمية المهارات الإعلامية والقيادية للطلاب. يحتفل بهذا اليوم لتسليط الضوء على تأثير الإذاعة المدرسية الإيجابي.",
+                importance: "ينمي مهارات الاتصال والثقة بالنفس لدى الطلاب ويعرفهم بأساسيات العمل الإعلامي. كما يشجع على التعبير عن الرأي والمشاركة في الأنشطة المدرسية.",
+                activities: "إعداد برامج إذاعية مميزة، ورش عمل عن التقديم الإذاعي، مسابقات لأفضل مذيع، وتدريبات على كتابة النصوص الإذاعية."
+            },
+            {
+                id: 9,
+                name: "يوم التعليم",
+                date: "24 يناير",
+                type: "educational",
+                description: "يوم يعرف بأهمية التعليم ودوره في بناء الفرد والمجتمع وتطوير الدول. يهدف إلى تسليط الضوء على أهمية التعليم الجيد للجميع كحق أساسي من حقوق الإنسان.",
+                importance: "يرفع الوعي بأهمية التعليم المستمر ودوره في التنمية الشخصية والاجتماعية. كما يشجع على الابتكار في طرق التعليم وتطوير المناهج الدراسية.",
+                activities: "عروض عن أنظمة التعليم في العالم، مناقشات عن تحديات التعليم، ورش عمل عن طرق التعلم الحديثة، وتكريم المعلمين المتميزين."
+            },
+            {
+                id: 10,
+                name: "يوم الصحة",
+                date: "7 أبريل",
+                type: "awareness",
+                description: "يوم عالمي للصحة يهدف إلى رفع مستوى الوعي بقضايا الصحة العامة والوقاية من الأمراض. أقرته منظمة الصحة العالمية للفت الانتباه إلى موضوع صحي مهم كل عام.",
+                importance: "يعزز العادات الصحية السليمة ويرفع الوعي بأهمية العناية بالصحة الجسدية والنفسية. كما يشجع على اتباع أنماط حياة صحية والوقاية من الأمراض.",
+                activities: "فحوصات صحية مجانية، محاضرات عن التغذية السليمة، أنشطة رياضية جماعية، ورش عمل عن الصحة النفسية، وتوزيع نشرات توعوية."
+            },
+            {
+                id: 11,
+                name: "يوم البيئة",
+                date: "5 يونيو",
+                type: "awareness",
+                description: "يوم عالمي للبيئة يهدف إلى تشجيع الوعي والعمل للحفاظ على البيئة والموارد الطبيعية. أقرته الأمم المتحدة عام 1972 لزيادة الوعي البيئي عالمياً.",
+                importance: "ينمي المسؤولية البيئية لدى الطلاب ويشجع على السلوكيات الإيجابية تجاه البيئة. كما يعزز فهم العلاقة بين الإنسان والبيئة وأهمية الحفاظ على الموارد الطبيعية.",
+                activities: "حملات نظافة في المدرسة والحي، زراعة أشجار، ورش إعادة التدوير، معارض عن الطاقة النظيفة، وتنظيم رحلات لمعالم طبيعية."
+            },
+            {
+                id: 12,
+                name: "يوم السلام",
+                date: "21 سبتمبر",
+                type: "awareness",
+                description: "يوم عالمي للسلام يدعو إلى وقف إطلاق النار والعنف في جميع أنحاء العالم. أقرته الجمعية العامة للأمم المتحدة عام 1981 لتعزيز قيم السلام بين الأمم والشعوب.",
+                importance: "يعزز قيم التسامح والتعايش السلمي والتفاهم بين الشعوب والثقافات المختلفة. كما يشجع على حل النزاعات بالطرق السلمية ورفض العنف بكل أشكاله.",
+                activities: "ورش عمل عن حل النزاعات، رسم جداريات عن السلام، كتابة رسائل سلام، مناقشات عن قصص سلام عالمية، وأنشطة تعاونية بين الطلاب."
+            },
+            {
+                id: 13,
+                name: "يوم التطوع",
+                date: "5 ديسمبر",
+                type: "awareness",
+                description: "يوم عالمي للتطوع يعترف بعمل المتطوعين ويشجع على المشاركة في الأعمال التطوعية. أقرته الأمم المتحدة عام 1985 لتسليط الضوء على إسهامات المتطوعين حول العالم.",
+                importance: "ينمي روح العطاء والمشاركة المجتمعية لدى الطلاب ويعزز القيم الاجتماعية الإيجابية. كما يشجع على العمل التطوعي كوسيلة للتنمية الشخصية والمجتمعية.",
+                activities: "تنظيم حملات تطوعية، زيارات دار المسنين والأيتام، تنظيف حدائق عامة، جمع تبرعات، ورش عن أهمية العمل التطوعي."
+            },
+            {
+                id: 14,
+                name: "يوم ذوي الإعاقة",
+                date: "3 ديسمبر",
+                type: "awareness",
+                description: "يوم عالمي لذوي الإعاقة يهدف إلى تعزيز حقوقهم ودمجهم في جميع مجالات الحياة. أقرته الأمم المتحدة عام 1992 لدعم ذوي الإعاقة وزيادة الوعي بقضاياهم.",
+                importance: "يعزز ثقافة الدمج والمساواة ويرفع الوعي بحقوق وقدرات الأشخاص ذوي الإعاقة. كما يشجع على تصميم بيئات مدرسية ومجتمعية تتيح المشاركة الكاملة للجميع.",
+                activities: "محاكاة تجربة ذوي الإعاقة، ورش عن لغة الإشارة، دعوة متحدثين من ذوي الإعاقة، أنشطة توعوية عن الدمج، وتعديل ألعاب لتناسب الجميع."
+            },
+            {
+                id: 15,
+                name: "يوم الأم",
+                date: "21 مارس",
+                type: "social",
+                description: "يوم خاص لتكريم الأمهات وتقدير جهودهن وتضحياتهن في تربية الأبناء ورعاية الأسرة. يحتفل بهذا اليوم في العديد من دول العالم لتقدير دور الأم في الأسرة والمجتمع.",
+                importance: "يعزز قيم البر بالوالدين والامتنان للأمهات على جهودهن في بناء الأسر والمجتمعات. كما يشجع على الاعتراف بقيمة العمل المنزلي ودور الأم في التنشئة الاجتماعية.",
+                activities: "إعداد هدايا يدوية للأمهات، كتابة رسائل شكر، تنظيم حفل تكريم لأمهات الطلاب، عروض فنية، ومناقشة دور الأم في الأسرة."
+            },
+            {
+                id: 16,
+                name: "يوم الأب",
+                date: "21 يونيو",
+                type: "social",
+                description: "يوم خاص لتكريم الآباء ودورهم المهم في تربية الأبناء وتوفير الدعم والرعاية للأسرة. يحتفل بهذا اليوم في العديد من الدول لتقدير دور الأب في التنشئة الأسرية.",
+                importance: "يعزز قيمة الأبوة المسؤولة والعلاقة الإيجابية بين الآباء والأبناء. كما يشجع على الاعتراف بدور الأب في توفير الدعم المادي والعاطفي للأسرة.",
+                activities: "إعداد هدايا للآباء، دعوة آباء للحديث عن تجاربهم، كتابة قصص عن آباء ملهمين، أنشطة رياضية مشتركة، وتكريم الآباء المتميزين."
+            },
+            {
+                id: 17,
+                name: "يوم الطفل",
+                date: "20 نوفمبر",
+                type: "social",
+                description: "يوم عالمي للطفل يحتفل بحقوق الأطفال ويدعو إلى رعايتهم وحمايتهم في جميع أنحاء العالم. أقرته الأمم المتحدة عام 1954 لتعزيز رفاهية الأطفال في كل مكان.",
+                importance: "يرفع الوعي بحقوق الطفل وضرورة توفير البيئة الآمنة والداعمة لنموه وتطوره. كما يعزز مفهوم أن الأطفال هم مستقبل الأمة ويستحقون الرعاية والحماية.",
+                activities: "أنشطة ترفيهية وتعليمية، ورش عن حقوق الطفل، رسم جداريات عن أحلام الأطفال، عروض مسرحية، وتوزيع هدايا على الأطفال."
+            }
+        ];
+
+        // DOM Elements
+        const daysContainer = document.getElementById('daysContainer');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        const backToTop = document.getElementById('backToTop');
+        const progressBar = document.getElementById('progressBar');
+        const dayModal = document.getElementById('dayModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalHeader = document.getElementById('modalHeader');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDate = document.getElementById('modalDate');
+        const modalType = document.getElementById('modalType');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalImportance = document.getElementById('modalImportance');
+        const modalActivities = document.getElementById('modalActivities');
+        
+        // الحالة الحالية
+        let currentFilter = 'all';
+        let isMobileMenuOpen = false;
+        let lastScrollTop = 0;
+        
+        // تهيئة الموقع
+        function init() {
+            displayDays(schoolDays);
+            setupEventListeners();
+            setupScrollAnimations();
+            
+            // إضافة تأثير الظهور التدريجي للبطاقات
+            animateCards();
+            
+            // إضافة تأثيرات الظهور الأولية
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-animation').forEach(el => {
+                    el.classList.add('visible');
+                });
+            }, 100);
+        }
+        
+        // عرض الأيام
+        function displayDays(days) {
+            daysContainer.innerHTML = '';
+            
+            if (days.length === 0) {
+                daysContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>لا توجد أيام في هذا التصنيف</h3>
+                        <p>حاول اختيار فئة أخرى</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            days.forEach((day, index) => {
+                const dayCard = document.createElement('div');
+                dayCard.className = 'day-card scroll-animation will-change';
+                dayCard.style.animationDelay = `${index * 0.05}s`;
+                
+                // تحديد الألوان والرموز حسب النوع
+                let typeClass, typeText, iconClass;
+                
+                switch(day.type) {
+                    case 'national':
+                        typeClass = 'type-national';
+                        typeText = 'يوم وطني';
+                        iconClass = 'fas fa-flag';
+                        break;
+                    case 'educational':
+                        typeClass = 'type-educational';
+                        typeText = 'يوم تعليمي';
+                        iconClass = 'fas fa-graduation-cap';
+                        break;
+                    case 'awareness':
+                        typeClass = 'type-awareness';
+                        typeText = 'يوم توعوي';
+                        iconClass = 'fas fa-lightbulb';
+                        break;
+                    case 'social':
+                        typeClass = 'type-social';
+                        typeText = 'يوم اجتماعي';
+                        iconClass = 'fas fa-users';
+                        break;
+                }
+                
+                dayCard.innerHTML = `
+                    <div class="day-card-header ${day.type}">
+                        <div class="day-icon">
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <div class="day-title">
+                            <h3>${day.name}</h3>
+                            <p class="day-date"><i class="fas fa-calendar"></i> ${day.date}</p>
+                        </div>
+                    </div>
+                    <div class="day-card-content">
+                        <span class="day-type ${typeClass}">${typeText}</span>
+                        <p class="day-description">${day.description.substring(0, 120)}...</p>
+                        <div class="day-actions">
+                            <button class="view-details-btn no-select" data-id="${day.id}">
+                                <i class="fas fa-info-circle"></i> <span>تفاصيل أكثر</span>
+                            </button>
+                            <div class="day-importance">
+                                <i class="fas fa-star"></i> <span>يوم مهم</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                daysContainer.appendChild(dayCard);
+            });
+            
+            // إضافة مستمعي الأحداث لأزرار التفاصيل
+            setTimeout(() => {
+                document.querySelectorAll('.view-details-btn').forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const id = parseInt(this.getAttribute('data-id'));
+                        openDayModal(id);
+                    });
+                });
+                
+                // إضافة تأثير الظهور
+                document.querySelectorAll('.day-card').forEach(card => {
+                    card.classList.add('visible');
+                });
+            }, 100);
+        }
+        
+        // فتح نافذة تفاصيل اليوم
+        function openDayModal(id) {
+            const day = schoolDays.find(d => d.id === id);
+            
+            if (!day) return;
+            
+            // إغلاق القائمة المتنقلة إذا كانت مفتوحة
+            if (isMobileMenuOpen) {
+                toggleMobileMenu();
+            }
+            
+            // تحديد النص حسب النوع
+            let typeText;
+            switch(day.type) {
+                case 'national': typeText = 'يوم وطني'; break;
+                case 'educational': typeText = 'يوم تعليمي'; break;
+                case 'awareness': typeText = 'يوم توعوي'; break;
+                case 'social': typeText = 'يوم اجتماعي'; break;
+            }
+            
+            // تحديث محتوى النافذة
+            modalTitle.textContent = day.name;
+            modalDate.innerHTML = `<i class="fas fa-calendar"></i> ${day.date}`;
+            modalType.textContent = typeText;
+            modalDescription.textContent = day.description;
+            modalImportance.textContent = day.importance;
+            modalActivities.textContent = day.activities;
+            
+            // تحديث لون الهيدر حسب النوع
+            modalHeader.className = 'modal-header';
+            modalHeader.classList.add(day.type);
+            
+            // إظهار النافذة
+            dayModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // إغلاق نافذة تفاصيل اليوم
+        function closeDayModal() {
+            dayModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // فلترة الأيام
+        function filterDays(filter) {
+            currentFilter = filter;
+            
+            // تحديث أزرار الفلترة
+            filterButtons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === filter) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // تحديث قائمة التنقل
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-filter') === filter) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // تطبيق الفلترة
+            let filteredDays = schoolDays;
+            
+            if (filter !== 'all') {
+                filteredDays = schoolDays.filter(day => day.type === filter);
+            }
+            
+            displayDays(filteredDays);
+            
+            // إغلاق القائمة المتنقلة على الأجهزة الصغيرة
+            if (window.innerWidth <= 900 && isMobileMenuOpen) {
+                toggleMobileMenu();
+            }
+            
+            // التمرير إلى أعلى الشبكة
+            setTimeout(() => {
+                daysContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+        
+        // تبديل القائمة المتنقلة
+        function toggleMobileMenu() {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            if (isMobileMenuOpen) {
+                navMenu.classList.add('mobile-active');
+                mobileToggle.innerHTML = '<i class="fas fa-times"></i>';
+                mobileToggle.setAttribute('aria-label', 'إغلاق القائمة');
+                document.body.style.overflow = 'hidden';
+            } else {
+                navMenu.classList.remove('mobile-active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                mobileToggle.setAttribute('aria-label', 'فتح القائمة');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // تأثير ظهور البطاقات
+        function animateCards() {
+            const cards = document.querySelectorAll('.day-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+        }
+        
+        // تأثيرات التمرير
+        function setupScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر لإضافة تأثيرات
+            document.querySelectorAll('.scroll-animation').forEach(el => {
+                observer.observe(el);
+            });
+        }
+        
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // الفلترة
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const filter = this.getAttribute('data-filter');
+                    filterDays(filter);
+                });
+            });
+            
+            // التنقل
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const filter = this.getAttribute('data-filter');
+                    filterDays(filter);
+                    
+                    // إغلاق القائمة المتنقلة بعد النقر
+                    if (window.innerWidth <= 900 && isMobileMenuOpen) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+            
+            // القائمة المتنقلة
+            mobileToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                toggleMobileMenu();
+            });
+            
+            // زر العودة للأعلى
+            backToTop.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // شريط التقدم والتمرير
+            window.addEventListener('scroll', function() {
+                // شريط التقدم
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + "%";
+                
+                // زر العودة للأعلى
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+                
+                // إغلاق القائمة المتنقلة عند التمرير
+                if (window.innerWidth <= 900 && isMobileMenuOpen) {
+                    const st = window.pageYOffset || document.documentElement.scrollTop;
+                    if (Math.abs(st - lastScrollTop) > 5) {
+                        toggleMobileMenu();
+                    }
+                    lastScrollTop = st <= 0 ? 0 : st;
+                }
+            });
+            
+            // إغلاق النافذة المنبثقة
+            closeModal.addEventListener('click', function(e) {
+                e.preventDefault();
+                closeDayModal();
+            });
+            
+            dayModal.addEventListener('click', function(e) {
+                if (e.target === dayModal) {
+                    closeDayModal();
+                }
+            });
+            
+            // إغلاق النافذة والمنو بالزر ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (dayModal.classList.contains('active')) {
+                        closeDayModal();
+                    }
+                    if (isMobileMenuOpen) {
+                        toggleMobileMenu();
+                    }
+                }
+            });
+            
+            // إغلاق القائمة المتنقلة عند النقر خارجها
+            document.addEventListener('click', function(e) {
+                if (isMobileMenuOpen && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                    toggleMobileMenu();
+                }
+            });
+            
+            // إغلاق القائمة المتنقلة عند تغيير حجم النافذة
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 900 && isMobileMenuOpen) {
+                    toggleMobileMenu();
+                }
+                
+                // إعادة حساب أبعاد العناصر
+                setTimeout(animateCards, 100);
+            });
+            
+            // تحسين للشاشات التي تعمل باللمس
+            document.addEventListener('touchstart', function(e) {
+                // إغلاق القائمة عند النقر خارجها على الشاشات التي تعمل باللمس
+                if (isMobileMenuOpen && !navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
+                    toggleMobileMenu();
+                }
+            });
+            
+            // تحميل الصور بكفاءة
+            document.addEventListener('DOMContentLoaded', function() {
+                const images = document.querySelectorAll('img');
+                images.forEach(img => {
+                    img.loading = 'lazy';
+                });
+            });
+        }
+        
+        // تشغيل الموقع عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // تحسين تحميل الصفحة
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
+</html>
